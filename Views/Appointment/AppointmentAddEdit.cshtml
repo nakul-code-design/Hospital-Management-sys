@@ -1,0 +1,107 @@
+﻿@model HMS.Models.AppointmentModels
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Appointment Details Form</h4>
+        </div>
+        <div class="card-body">
+            <form method="post" asp-controller="Appointment" asp-action="AppointmentAddEdit" class="row g-3">
+
+                <!-- Validation summary -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <input asp-for="AppointmentID" type="hidden" />
+
+                <!-- Patient ID -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <select asp-for="PatientID" class="form-select" asp-items="@(new SelectList(ViewBag.PatientList, "PatientID", "Name"))">
+                            <option value="">---Select Patient---</option>
+                        </select>
+                        <label asp-for="PatientID">Patient</label>
+                    </div>
+                    <span asp-validation-for="PatientID" class="text-danger"></span>
+                </div>
+
+                <!-- Doctor ID -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <select asp-for="DoctorID" class="form-select" asp-items="@(new SelectList(ViewBag.DoctorList, "DoctorID", "Name"))">
+                            <option value="">---Select Doctor---</option>
+                        </select>
+                        <label asp-for="DoctorID">Doctor</label>
+                    </div>
+                    <span asp-validation-for="DoctorID" class="text-danger"></span>
+                </div>
+
+                <!-- User ID -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <select asp-for="UserID" class="form-select" asp-items="@(new SelectList(ViewBag.UserList, "UserID", "UserName"))">
+                            <option value="">---Select User---</option>
+                        </select>
+                        <label asp-for="UserID">User</label>
+                    </div>
+                    <span asp-validation-for="UserID" class="text-danger"></span>
+                </div>
+
+                <!-- Appointment Date -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="AppointmentDate" type="datetime-local" class="form-control" />
+                        <label asp-for="AppointmentDate">Appointment Date</label>
+                    </div>
+                    <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                </div>
+
+                <!-- Appointment Status -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <select asp-for="AppointmentStatus" class="form-select">
+                            <option value="">-- Select Status --</option>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <label asp-for="AppointmentStatus">Status</label>
+                    </div>
+                    <span asp-validation-for="AppointmentStatus" class="text-danger"></span>
+                </div>
+
+                <!-- Consulted Amount -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="TotalConsultedAmount" class="form-control" placeholder="Enter amount" />
+                        <label asp-for="TotalConsultedAmount">Consulted Amount (₹)</label>
+                    </div>
+                    <span asp-validation-for="TotalConsultedAmount" class="text-danger"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="col-md-12">
+                    <div class="form-floating">
+                        <textarea asp-for="Description" class="form-control" placeholder="Enter description" style="height: 80px;"></textarea>
+                        <label asp-for="Description">Description</label>
+                    </div>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <!-- Special Remarks -->
+                <div class="col-md-12">
+                    <div class="form-floating">
+                        <textarea asp-for="SpecialRemarks" class="form-control" placeholder="Enter special remarks" style="height: 80px;"></textarea>
+                        <label asp-for="SpecialRemarks">Special Remarks</label>
+                    </div>
+                    <span asp-validation-for="SpecialRemarks" class="text-danger"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

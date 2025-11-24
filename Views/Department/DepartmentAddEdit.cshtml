@@ -1,0 +1,54 @@
+﻿@model HMS.Models.DepartmentModels
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Department Details Form</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="DepartmentAddEdit" method="post" class="row g-3">
+
+                <!-- Validation Summary -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Hidden Department ID -->
+                <input type="hidden" asp-for="DepartmentID" />
+
+                <!-- Department Name -->
+                <div class="col-md-12">
+                    <div class="form-floating">
+                        <input asp-for="DepartmentName" class="form-control" placeholder="Enter Department Name" />
+                        <label asp-for="DepartmentName">Department Name</label>
+                    </div>
+                    <span asp-validation-for="DepartmentName" class="text-danger"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="col-md-12">
+                    <div class="form-floating">
+                        <textarea asp-for="Description" class="form-control" placeholder="Enter Description" style="height: 100px;"></textarea>
+                        <label asp-for="Description">Description</label>
+                    </div>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <!-- User ID -->
+                <div class="col-md-12">
+                    <div class="form-floating">
+                        <select asp-for="UserID" class="form-select" asp-items="@(new SelectList(ViewBag.UserList, "UserID", "UserName"))">
+                            <option value="">---Select User---</option>
+                        </select>
+                        <label asp-for="UserID">User ID</label>
+                    </div>
+                    <span asp-validation-for="UserID" class="text-danger"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

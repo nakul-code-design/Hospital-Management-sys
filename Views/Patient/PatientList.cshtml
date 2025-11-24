@@ -1,0 +1,130 @@
+﻿@model DataTable
+@using HMS.Helplers;
+@using System.Data;
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <!-- ✅ Show Success or Error Messages -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+            else if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <!-- ✅ Header Section -->
+            <div class="d-flex justify-content-between mb-3">
+                <h5 class="card-title mb-0">Patient Management</h5>
+                <a class="btn btn-success ms-2"
+                   asp-controller="Patient"
+                   asp-action="ExportToExcel">
+                    <i class="bi bi-file-earmark-excel"></i> Export To Excel
+                </a>
+            </div>
+
+            <!-- ✅ Table -->
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>PatientID</th>
+                            <th>Name</th>
+                            <th>DateOfBirth</th>
+                            <th>Gender</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>IsActive</th>
+                            <th>Created</th>
+                            <th>Modified</th>
+                            <th>UserName</th>
+                            <th>MobileNo</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Rows.Count > 0)
+                        {
+                            foreach (DataRow dr in Model.Rows)
+                            {
+                                <tr>
+                                    <td>@dr["PatientID"]</td>
+                                    <td><strong>@dr["Name"]</strong></td>
+                                    <td>@Convert.ToDateTime(dr["DateOfBirth"]).ToString("dd MMM yyyy")</td>
+                                    <td>@dr["Gender"]</td>
+                                    <td>@dr["Email"]</td>
+                                    <td>@dr["Phone"]</td>
+                                    <td>@dr["Address"]</td>
+                                    <td>@dr["City"]</td>
+                                    <td>@dr["State"]</td>
+                                    <td>@dr["IsActive"]</td>
+                                    <td>@Convert.ToDateTime(dr["Created"]).ToString("dd MMM yyyy")</td>
+                                    <td>@Convert.ToDateTime(dr["Modified"]).ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <div><strong>@dr["UserName"]</strong></div>
+                                        <small class="text-muted">ID: @dr["UserID"]</small>
+                                        <small class="text-muted">ID: @dr["UserEmail"]</small>
+                                    </td>
+                                    
+                                    <td>@dr["MobileNo"]</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center">
+                                            <!-- Edit -->
+                                            <a class="btn btn-sm btn-outline-primary me-2"
+                                               asp-controller="Patient"
+                                               asp-action="PatientAddEdit"
+                                               asp-route-enc_PatientID="@URL_Encryption.Encrypt(dr["PatientID"].ToString())">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </a>
+                                            <!-- Delete -->
+                                            <a class="btn btn-sm btn-outline-danger"
+                                               asp-controller="Patient"
+                                               asp-action="PatientDelete"
+                                               asp-route-enc_PatientID="@URL_Encryption.Encrypt(dr["PatientID"].ToString())">
+                                               
+                                                <i class="bi bi-trash-fill"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="16" class="text-center text-muted">
+                                    No patient records found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Styling -->
+<style>
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+</style>

@@ -1,0 +1,34 @@
+﻿@model HMS.Models.IndexModel
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card  text-primary shadow-lg p-3">
+            <h4>Users</h4>
+            <p>@Model.TotalUsers</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-success shadow-lg p-3">
+            <h4>Doctors</h4>
+            <p>@Model.TotalDoctors</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-warning shadow-lg p-3">
+            <h4>Patients</h4>
+            <p>@Model.TotalPatients</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-danger shadow-lg p-3">
+            <h4>Appointments</h4>
+            <p>@Model.TotalAppointments</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-info shadow-lg p-3">
+            <h4>Departments</h4>
+            <p>@Model.TotalDepartments
+        </div>
+    </div>
+</div>

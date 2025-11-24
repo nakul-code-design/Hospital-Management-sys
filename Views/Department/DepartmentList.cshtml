@@ -1,0 +1,107 @@
+﻿@model DataTable
+@using HMS.Helplers;
+@using System.Data
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <!-- Error Message -->
+            @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
+
+            <div class="d-flex justify-content-between mb-3">
+                <h5 class="card-title mb-0">Department Management</h5>
+                <a class="btn btn-success"
+                   asp-controller="Department"
+                   asp-action="ExportToExcel">
+                    <i class="bi bi-file-earmark-excel"></i> Export To Excel
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Department ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Modified</th>
+                            <th>User</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Rows.Count > 0)
+                        {
+                            @foreach (DataRow dr in Model.Rows)
+                            {
+                                <tr>
+                                    <td>@dr["DepartmentID"]</td>
+                                    <td><strong>@dr["DepartmentName"]</strong></td>
+                                    <td>@dr["Description"]</td>
+                                    <td>
+                                        <span class="badge @(Convert.ToBoolean(dr["IsActive"]) ? "bg-success" : "bg-danger")">
+                                            @(Convert.ToBoolean(dr["IsActive"]) ? "Active" : "Inactive")
+                                        </span>
+                                    </td>
+                                    <td>@Convert.ToDateTime(dr["Created"]).ToString("dd MMM yyyy")</td>
+                                    <td>@Convert.ToDateTime(dr["Modified"]).ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <div><strong>@dr["UserName"]</strong></div>
+                                        <small class="text-muted">
+                                            ID: @dr["UserID"] | @dr["Email"] | @dr["MobileNo"]
+                                        </small>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a class="btn btn-sm btn-outline-primary"
+                                               asp-controller="Department"
+                                               asp-action="DepartmentAddEdit"
+                                               asp-route-enc_DepartmentID=@URL_Encryption.Encrypt(dr["DepartmentID"].ToString())">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </a>
+                                            <a class="btn btn-sm btn-outline-danger"
+                                               asp-controller="Department"
+                                               asp-action="DepartmentDelete"
+                                               asp-route-enc_DepartmentID=@URL_Encryption.Encrypt(dr["DepartmentID"].ToString())">
+                                               
+                                                <i class="bi bi-trash-fill"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">No departments found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+</style>

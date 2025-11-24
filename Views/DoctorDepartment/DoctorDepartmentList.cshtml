@@ -1,0 +1,107 @@
+﻿@model DataTable
+@using HMS.Helplers;
+@using System.Data;
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <!-- ✅ Show Success or Error Messages -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+            else if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <div class="d-flex justify-content-between mb-3">
+                <h5 class="card-title mb-0">Doctor Department Management</h5>
+                <a class="btn btn-success ms-2"
+                   asp-controller="DoctorDepartment"
+                   asp-action="ExportToExcel">
+                    <i class="bi bi-file-earmark-excel"></i> Export To Excel
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>DoctorDepartmentID</th>
+                            <th>DoctorName</th>
+                            <th>Specialization</th>
+                            <th>DepartmentName</th>
+                            <th>Created</th>
+                            <th>Modified</th>
+                            <th>UserName</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (DataRow dr in Model.Rows)
+                        {
+                            <tr>
+                                <td>@dr["DoctorDepartmentID"]</td>
+                                <td>
+                                    <div><strong>@dr["DoctorName"]</strong></div>
+                                    <small class="text-muted">ID: @dr["DoctorID"]</small>
+                                </td>
+                                <td>@dr["Specialization"]</td>
+                                <td>
+                                    <div><strong>@dr["DepartmentName"]</strong></div>
+                                    <small class="text-muted">ID: @dr["DepartmentID"]</small>
+                                </td>
+                                
+                                <!-- ✅ Date format applied -->
+                                <td>@Convert.ToDateTime(dr["Created"]).ToString("dd MMM yyyy")</td>
+                                <td>@Convert.ToDateTime(dr["Modified"]).ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <div><strong>@dr["UserName"]</strong></div>
+                                    <small class="text-muted">ID: @dr["UserID"]</small>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center">
+                                        <a class="btn btn-sm btn-outline-primary me-2"
+                                           asp-controller="DoctorDepartment"
+                                           asp-action="DoctorDepartmentAddEdit"
+                                           asp-route-enc_DoctorDepartmentID="@URL_Encryption.Encrypt(dr["DoctorDepartmentID"].ToString())">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                        <a class="btn btn-sm btn-outline-danger"
+                                           asp-controller="DoctorDepartment"
+                                           asp-action="DoctorDepartmentDelete"
+                                           asp-route-enc_DoctorDepartmentID="@URL_Encryption.Encrypt(dr["DoctorDepartmentID"].ToString())"
+                                           
+                                           onclick="return confirm('Are you sure you want to delete this record?');">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+</style>

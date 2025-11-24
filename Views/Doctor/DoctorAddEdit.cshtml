@@ -1,0 +1,80 @@
+﻿@model HMS.Models.DoctorModels
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Doctor Details Form</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="DoctorAddEdit" method="post" class="row g-3">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Hidden Doctor ID -->
+                <input type="hidden" asp-for="DoctorID" />
+
+                <!-- Doctor Name -->
+                <div class="col-md-12">
+                    <div class="form-floating">
+                        <input asp-for="Name" class="form-control" placeholder="Enter Doctor Name" />
+                        <label asp-for="Name">Doctor Name</label>
+                    </div>
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Phone" class="form-control" type="tel" placeholder="Enter Mobile Number" />
+                        <label asp-for="Phone">Mobile Number</label>
+                    </div>
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Email" class="form-control" type="email" placeholder="Enter Email" />
+                        <label asp-for="Email">Email</label>
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <!-- Qualification -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Qualification" class="form-control" placeholder="Enter Qualification" />
+                        <label asp-for="Qualification">Qualification</label>
+                    </div>
+                    <span asp-validation-for="Qualification" class="text-danger"></span>
+                </div>
+
+                <!-- Specialization -->
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input asp-for="Specialization" class="form-control" placeholder="Enter Specialization" />
+                        <label asp-for="Specialization">Specialization</label>
+                    </div>
+                    <span asp-validation-for="Specialization" class="text-danger"></span>
+                </div>
+
+                <!-- User ID -->
+                <div class="col-md-12">
+                    <div class="form-floating">
+                        <select asp-for="UserID" class="form-select" asp-items="@(new SelectList(ViewBag.UserList, "UserID", "UserName"))">
+                            <option value="">---Select User---</option>
+                        </select>
+                        <label asp-for="UserID">User ID</label>
+                    </div>
+                    <span asp-validation-for="UserID" class="text-danger"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

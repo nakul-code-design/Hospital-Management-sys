@@ -1,0 +1,106 @@
+﻿@model DataTable
+@using HMS.Helplers;
+@using System.Data;
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <!-- Error Message -->
+            @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
+
+            <div class="d-flex justify-content-between mb-3">
+                <h5 class="card-title mb-0">Appointment Management</h5>
+                <a class="btn btn-success"
+                   asp-controller="Appointment"
+                   asp-action="ExportToExcel">
+                    <i class="bi bi-file-earmark-excel"></i> Export To Excel
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                            <th>Remarks</th>
+                            <th>Amount</th>
+                            <th>Doctor</th>
+                            <th>Patient</th>
+                            <th>Phone</th>
+                            <th>User</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (DataRow dr in Model.Rows)
+                        {
+                            <tr>
+                                <td>@dr["AppointmentID"]</td>
+                                <td>@Convert.ToDateTime(dr["AppointmentDate"]).ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <span class="badge @(dr["AppointmentStatus"].ToString() == "Completed" ? "bg-success" : "bg-warning text-dark")">
+                                        @dr["AppointmentStatus"]
+                                    </span>
+                                </td>
+                                <td>@dr["Description"]</td>
+                                <td>@dr["SpecialRemarks"]</td>
+                                <td>₹@dr["TotalConsultedAmount"]</td>
+                                <td>
+                                    <div><strong>@dr["DoctorName"]</strong></div>
+                                    <small class="text-muted">@dr["Specialization"]</small>
+                                </td>
+                                <td>
+                                    <div><strong>@dr["PatientName"]</strong></div>
+                                    <small class="text-muted">@dr["Gender"]</small>
+                                </td>
+                                <td>@dr["Phone"]</td>
+                                <td>
+                                    <div><strong>@dr["UserName"]</strong></div>
+                                    <small class="text-muted">ID: @dr["UserID"]</small>
+                                </td>
+                                <td class="text-center">
+                                    <a class="btn btn-sm btn-outline-primary me-1"
+                                       asp-controller="Appointment"
+                                       asp-action="AppointmentAddEdit"
+                                       asp-route-enc_AppointmentID="@URL_Encryption.Encrypt(dr["AppointmentID"].ToString())">
+                                       
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a class="btn btn-sm btn-outline-danger"
+                                       asp-controller="Appointment"
+                                       asp-action="AppointmentDelete"
+                                       asp-route-enc_AppointmentID="@URL_Encryption.Encrypt(dr["AppointmentID"].ToString())"
+                                       onclick="return confirm('Are you sure you want to delete this appointment?');">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+</style>
